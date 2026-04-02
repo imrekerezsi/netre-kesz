@@ -1,0 +1,2221 @@
+:root {
+  --bg: #0b0d12;
+  --bg-soft: #11141b;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-card-strong: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.10);
+  --text: #f5f7fb;
+  --muted: #b8c0d4;
+  --accent: #ff5a5f;
+  --accent-2: #ff757a;
+  --accent-3: #ff9b88;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 90, 95, 0.12), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(255, 117, 122, 0.10), transparent 24%),
+    radial-gradient(circle at 10% 55%, rgba(255, 90, 95, 0.06), transparent 35%),
+    radial-gradient(circle at 85% 90%, rgba(255, 155, 136, 0.05), transparent 40%),
+    linear-gradient(180deg, #121620 0%, #0e111a 40%, #0a0c13 75%, #050608 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+  z-index: -1;
+}
+
+body.package-page {
+  background:
+    radial-gradient(circle at top right, rgba(255, 90, 95, 0.15), transparent 30%),
+    linear-gradient(135deg, #0b0d12, #0e111a 55%, #050608);
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+p, li, a, span {
+  font-family: 'Inter', sans-serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* ========== TÉMA VÁLTÁS FINOM ÁTTŰNÉS ========== */
+body,
+.site-header,
+h1, h2, h3, p, li, span, a,
+.info-strip,
+.section-kicker,
+.summary-price-box {
+  transition: background-color 0.5s ease, background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+.why-box *, .situation-box *, .process-line-item *, .why-us-card *,
+.faq-item *, .about-box *, .package-card *, .feature-card *,
+.benefit-box *, .package-fit-box *, .visual-card *, .package-visual-card *,
+.floating-card *, .preview-card *, .mockup-card *, .contact-box *,
+.audit-box *, .package-summary-card *, .package-cta-box * {
+  transition: color 0.5s ease;
+}
+
+/* ========== HEADER ÉS NAVIGÁCIÓ - ASZTALI NÉZET ========== */
+.site-header {
+  background: rgba(10, 12, 18, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.logo-wrap a {
+  text-decoration: none;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.25));
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.menu a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.88);
+  font-weight: 600;
+  position: relative;
+}
+
+.menu a:hover {
+  color: #fff;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.25s ease;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+.desktop-btn {
+  display: inline-block !important;
+}
+
+/* ========== GOMBOK ========== */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  box-shadow: 0 14px 30px rgba(255, 90, 95, 0.28);
+}
+
+.btn-primary:hover {
+  opacity: 1;
+  box-shadow: 0 18px 34px rgba(255, 90, 95, 0.38);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ========== LOGO VERZIÓ ========== */
+.logo-desktop {
+  display: block;
+}
+
+.logo-mobile {
+  display: none;
+}
+
+/* ========== HERO SZEKCIÓ ========== */
+.hero {
+  padding: 80px 0 60px;
+  background: transparent;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.02;
+  margin: 0 0 18px;
+  max-width: 14ch;
+  color: #fff;
+}
+
+.hero-subtitle {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  margin-bottom: 24px;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+.hero-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 12px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 34px;
+}
+
+.hero-list li {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 10px 16px;
+  margin: 0;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  font-size: 1.1rem;
+}
+
+.hero-list li::before {
+  content: "✦ ";
+  color: var(--accent);
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 560px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  animation: heroFloat 7s ease-in-out infinite;
+}
+
+.floating-card {
+  position: absolute;
+  width: 180px;
+  background: rgba(12, 14, 20, 0.74);
+  border-radius: 14px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.32);
+  overflow: hidden;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.floating-card img {
+  border-radius: 10px;
+}
+
+.card-top {
+  top: 10px;
+  left: 10px;
+  animation-delay: 0s;
+}
+
+.card-middle {
+  top: 270px;
+  left: 0;
+  animation-delay: 2s;
+}
+
+.card-bottom {
+  top: 320px;
+  right: -30px;
+  animation-delay: 4s;
+}
+
+/* ========== INFO STRIP ========== */
+.info-strip {
+  background: linear-gradient(90deg, rgba(255, 90, 95, 0.16), rgba(255, 117, 122, 0.14));
+  padding: 18px 0;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+/* ===== INFO STRIP SZÖVEG NAGYOBB ASZTALI NÉZETBEN ===== */
+@media (min-width: 961px) {
+  .info-strip p {
+    font-size: 1.25rem;
+    line-height: 1.75;
+  }
+}
+
+.info-strip strong {
+  color: #fff;
+}
+
+/* ========== SZEKCIÓK ÁLTALÁNOS ========== */
+.services, .packages, .about, .contact, .why-online, .process-section, .situations-section, .why-us-section, .faq-section, .audit-section, .visual-section, .results-preview, .package-visuals, .package-mockups, .video-section, .package-content, .package-benefits, .package-fit, .package-cta, .package-delivery {
+  padding: 80px 0;
+}
+
+.why-online, .process-section, .why-us-section, .faq-section, .package-content, .package-fit, .visual-section, .package-visuals, .video-section {
+  background: transparent;
+}
+
+.situations-section, .audit-section, .package-benefits, .package-cta, .results-preview, .package-mockups, .package-delivery {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+}
+
+h2 {
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 18px;
+  color: #fff;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+}
+
+.section-intro, .why-intro {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
+  line-height: 1.7;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.section-heading {
+  max-width: 820px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 16px;
+}
+
+.section-heading p {
+  margin: 0;
+  line-height: 1.8;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #ffd6d8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* ========== KÁRTYÁK ALAP ========== */
+.why-box,
+.situation-box,
+.process-card,
+.why-us-card,
+.faq-item,
+.about-box,
+.package-card,
+.feature-card,
+.benefit-box,
+.package-fit-box,
+.visual-card,
+.package-visual-card,
+.process-line-item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  border-radius: 22px;
+  padding: 28px 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.why-box:hover,
+.situation-box:hover,
+.process-card:hover,
+.why-us-card:hover,
+.package-card:hover,
+.feature-card:hover,
+.benefit-box:hover,
+.faq-item:hover,
+.visual-card:hover,
+.package-visual-card:hover,
+.process-line-item:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 117, 122, 0.4);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.38);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+}
+
+.why-box h3,
+.situation-box h3,
+.process-card h3,
+.why-us-card h3,
+.visual-card h3,
+.feature-card h3,
+.benefit-box h3,
+.process-line-item h3,
+.faq-item summary {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.why-box p,
+.situation-box p,
+.process-card p,
+.why-us-card p,
+.visual-card p,
+.feature-card p,
+.benefit-box p,
+.process-line-item p,
+.about-box ul,
+.faq-answer p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ========== IKON ALAPOK ========== */
+.icon-circle,
+.step-number,
+.why-us-icon,
+.visual-icon,
+.package-visual-icon,
+.feature-icon,
+.benefit-icon,
+.process-line-number {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 12px 28px rgba(255, 90, 95, 0.28);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  flex: 0 0 56px;
+  border-radius: 50%;
+  margin: 0;
+  font-size: 1.2rem;
+  aspect-ratio: 1 / 1;
+}
+
+.icon-circle i {
+  line-height: 1;
+}
+
+.why-us-icon,
+.visual-icon,
+.package-visual-icon,
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  flex: 0 0 64px;
+  border-radius: 18px;
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.step-number,
+.benefit-icon,
+.process-line-number {
+  aspect-ratio: 1 / 1;
+}
+
+.step-number {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.benefit-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  flex: 0 0 48px;
+  border-radius: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.process-line-number {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  min-height: 54px;
+  flex: 0 0 54px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ========== KÖZÖS IKON + CÍM FEJLÉC ========== */
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.card-header-flex h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: left;
+  flex: 1;
+  font-size: 1.5rem !important;
+}
+
+/* ========== GRID ELRENDEZÉSEK ========== */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.why-grid,
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.situations-grid,
+.visual-grid,
+.package-visual-grid,
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.why-us-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+/* ========== KÁRTYA MÉRET ÉS SZÖVEG ========== */
+.large-text-card p {
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.medium-text-card h3 {
+  font-size: 1.35rem !important;
+  margin-bottom: 12px !important;
+}
+
+.medium-text-card p {
+  font-size: 1.08rem !important;
+  line-height: 1.7 !important;
+}
+
+/* ========== MIÉRT FONTOS KÁRTYÁK ========== */
+.why-box {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 28px 22px;
+}
+
+.why-box p {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 1.08rem;
+}
+
+/* ========== SITUATION BOX ========== */
+.situation-box {
+  height: 100%;
+}
+
+/* ========== CSOMAG KÁRTYÁK ========== */
+.package-card {
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 24px;
+}
+
+.package-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(255,90,95,0.18), rgba(255,117,122,0.12), transparent 60%);
+  pointer-events: none;
+}
+
+.package-card h3,
+.package-card .price {
+  position: relative;
+  z-index: 1;
+}
+
+.package-card h3 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+.package-card h3 span {
+  font-weight: 400;
+}
+
+.package-lead {
+  min-height: 72px;
+  color: var(--muted);
+}
+
+.package-card ul {
+  padding-left: 18px;
+  line-height: 1.8;
+  min-height: 160px;
+  color: var(--text);
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-top: 16px;
+  color: #fff;
+}
+
+.card-link {
+  margin-top: 18px;
+  font-weight: 700;
+  color: #ff9b88;
+}
+
+/* ========== FOLYAMAT TIMELINE ========== */
+.process-line {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 42px;
+  align-items: stretch;
+}
+
+.process-line-item {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 26px 22px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.20);
+}
+
+.process-line-item::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  right: -14px;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff5a5f, #ff757a);
+  opacity: 0.8;
+}
+
+.process-line-item:last-child::after {
+  display: none;
+}
+
+.process-line-item p {
+  margin: 0;
+  line-height: 1.75;
+  font-size: 1.08rem;
+}
+/* ========== ONLINE START CSOMAG ========== */
+.bonus-label-inline {
+  display: inline-block;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(255, 90, 95, 0.3);
+}
+
+.feature-bonus .bonus-header {
+  margin-bottom: 16px;
+}
+
+.numbered-list li::before {
+  content: attr(data-number);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.visual-list li {
+  list-style: none;
+  padding-left: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px !important;
+  font-size: 1rem !important;
+  line-height: 1.5;
+}
+
+.visual-list li::before {
+  content: "✦";
+  color: var(--accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.numbered-list.visual-list li::before {
+  content: attr(data-number) !important;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  background: #fff;
+  color: #ff5a5f;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-right: 12px !important;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+.audit-list.visual-list li::before {
+  display: inline-flex !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  margin: 0 0 0 0 !important;
+  font-size: 1rem !important;
+}
+/* ========== AUDIT ÉS KIEMELT BLOKKOK ========== */
+.styled-audit {
+  padding: 56px 48px !important;
+  background: radial-gradient(circle at 90% 10%, rgba(255, 90, 95, 0.25), transparent 40%), linear-gradient(135deg, #111827, #1f2937 60%, #0f1117) !important;
+  border: 1px solid rgba(255, 90, 95, 0.3) !important;
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.42);
+}
+
+.styled-audit .audit-text {
+  text-align: left;
+}
+
+.styled-audit .audit-text h2 {
+  font-size: 2.6rem !important;
+  line-height: 1.15;
+  margin-bottom: 24px !important;
+  text-align: left;
+  background: linear-gradient(90deg, #ffffff, #ffd6d8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.styled-audit .audit-text p {
+  font-size: 1.2rem !important;
+  line-height: 1.7 !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  margin-bottom: 0 !important;
+}
+
+.styled-audit .audit-action {
+  text-align: center;
+}
+
+.styled-audit .audit-btn {
+  padding: 20px 40px !important;
+  font-size: 1.25rem !important;
+  box-shadow: 0 15px 35px rgba(255, 90, 95, 0.35) !important;
+  width: auto;
+  white-space: nowrap;
+}
+
+.styled-audit .audit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.styled-audit .audit-list li {
+  font-size: 1.2rem !important;
+  margin-bottom: 16px !important;
+  padding-left: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.92);
+}
+
+.styled-audit .audit-list li:last-child {
+  margin-bottom: 0 !important;
+}
+
+.styled-audit .audit-list li::before {
+  display: none !important;
+}
+
+.styled-audit .audit-list li i {
+  color: #ff5a5f;
+  font-size: 1.4rem;
+}
+
+.package-summary-card,
+.package-cta-box {
+  background: radial-gradient(circle at top right, rgba(255, 90, 95, 0.20), transparent 30%), linear-gradient(135deg, #0f1117, #161a23 55%, #111827);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.42);
+  color: #fff;
+  border-radius: 28px;
+}
+
+.package-cta-box {
+  padding: 54px 32px;
+  text-align: center;
+}
+
+.package-cta-box h2 {
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.package-cta-box p {
+  max-width: 720px;
+  margin: 0 auto 22px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.88);
+}
+
+.package-cta-price {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+/* ========== FAQ ========== */
+.faq-accordion {
+  max-width: 900px;
+  margin: 40px auto 0;
+  display: grid;
+  gap: 16px;
+}
+
+.faq-item {
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 24px 28px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #ff8a65;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item[open] summary ~ * {
+  animation: faqSlideDown 0.4s ease-out forwards;
+  overflow: hidden;
+}
+
+.faq-answer {
+  padding: 0 28px;
+}
+
+.faq-answer p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+@keyframes faqSlideDown {
+  0% {
+    opacity: 0;
+    max-height: 0;
+    padding-bottom: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    max-height: 500px;
+    padding-bottom: 24px;
+    transform: translateY(0);
+  }
+}
+
+/* ========== CSOMAG ALOLDAL ========== */
+.package-page {
+  background: transparent;
+  color: var(--text);
+}
+
+.package-hero {
+  padding: 72px 0 50px;
+  background: transparent;
+}
+
+.package-hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  text-decoration: none;
+  font-weight: 700;
+  color: rgba(255,255,255,0.82);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.back-link:hover {
+  color: #fff;
+  transform: translateX(-2px);
+}
+
+.package-badge {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  background: rgba(255, 90, 95, 0.14);
+  color: #ffd6d8;
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(10px);
+}
+
+.package-hero-text h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+.package-hero-lead {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.package-hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.package-hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.package-summary-card {
+  padding: 30px 28px;
+}
+
+.package-summary-card h2 {
+  text-align: left;
+  font-size: 1.5rem;
+  margin: 0 0 18px;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+.summary-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.92);
+}
+
+.summary-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  color: #ff5a5f;
+  font-size: 1.5rem;
+}
+
+.summary-price-box {
+  border-radius: 18px;
+  padding: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.summary-price-label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: rgba(255,255,255,0.72);
+}
+
+.summary-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.package-fit-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding: 36px 32px;
+  border-radius: 28px;
+}
+
+.package-fit-box h2 {
+  text-align: left;
+  font-size: 1.8rem;
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+.fit-list,
+.fit-steps {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.fit-list li,
+.fit-steps li {
+  margin-bottom: 8px;
+}
+
+/* ========== BÓNUSZ KÁRTYA ========== */
+.feature-bonus {
+  border: 1px solid rgba(255, 90, 95, 0.5);
+  background: linear-gradient(180deg, rgba(255, 90, 95, 0.1), rgba(255, 90, 95, 0.02));
+  position: relative;
+  box-shadow: 0 20px 40px rgba(255, 90, 95, 0.14);
+}
+
+@media (min-width: 961px) {
+  .desktop-only.spacer {
+    display: block !important;
+  }
+
+  .feature-bonus {
+    grid-column: 2 / 3;
+    background: linear-gradient(135deg, rgba(255, 90, 95, 0.25), rgba(255, 155, 136, 0.1));
+    border: 2px solid rgba(255, 90, 95, 0.7);
+    box-shadow: 0 15px 40px rgba(255, 90, 95, 0.25);
+  }
+}
+
+@media (max-width: 960px) {
+  .feature-bonus {
+    grid-column: auto;
+    background: linear-gradient(135deg, rgba(255, 90, 95, 0.25), rgba(255, 155, 136, 0.1));
+    border: 2px solid rgba(255, 90, 95, 0.7);
+  }
+}
+
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 90, 95, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0); }
+}
+
+/* ========== ANIMÁCIÓK ========== */
+@keyframes floatSlow {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -12px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes heroFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== TÉMA VÁLTÓ GOMB ========== */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-left: 10px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ========== HAMBURGER MENÜ - MOBIL ========== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: color 0.25s ease;
+}
+
+.menu-toggle:hover {
+  color: var(--accent);
+}
+
+/* ===== MOBIL MENÜ - SLIDE-IN ===== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 75%;
+  max-width: 300px;
+  height: 100vh;
+  background: rgba(10, 12, 18, 0.98);
+  backdrop-filter: blur(18px);
+  z-index: 2000;
+  transition: left 0.3s ease;
+  padding-top: 80px;
+  padding-bottom: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu.active {
+  left: 0;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 16px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.88);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mobile-menu a:hover {
+  background: rgba(255, 90, 95, 0.15);
+  color: #fff;
+}
+
+.mobile-cta-btn {
+  margin-top: auto !important;
+  margin: 20px 16px 0 16px !important;
+  padding: 14px 20px !important;
+  text-align: center;
+  border-radius: 999px !important;
+}
+
+/* ===== MENU OVERLAY ===== */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1999;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-overlay.active {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ========== VILÁGOS TÉMA ========== */
+body.light-theme {
+  --bg: #f8fafc;
+  --bg-soft: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: rgba(0, 0, 0, 0.1);
+  background: #f8fafc;
+}
+
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme .menu a,
+body.light-theme .faq-item summary {
+  color: #0f172a;
+}
+
+body.light-theme .menu a:hover {
+  color: var(--accent);
+}
+
+body.light-theme .site-header {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body.light-theme .theme-toggle {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+body.light-theme .menu-toggle {
+  color: #0f172a;
+}
+
+body.light-theme .menu-toggle:hover {
+  color: var(--accent);
+}
+
+body.light-theme .theme-toggle:hover {
+  background: #e2e8f0;
+}
+
+body.light-theme .why-box,
+body.light-theme .situation-box,
+body.light-theme .process-line-item,
+body.light-theme .why-us-card,
+body.light-theme .faq-item,
+body.light-theme .about-box,
+body.light-theme .package-card,
+body.light-theme .feature-card,
+body.light-theme .benefit-box,
+body.light-theme .package-fit-box,
+body.light-theme .visual-card,
+body.light-theme .package-visual-card,
+body.light-theme .floating-card,
+body.light-theme .preview-card,
+body.light-theme .mockup-card,
+body.light-theme .contact-box,
+body.light-theme .audit-box,
+body.light-theme .package-summary-card,
+body.light-theme .package-cta-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  color: #0f172a;
+}
+
+body.light-theme .why-box:hover,
+body.light-theme .situation-box:hover,
+body.light-theme .process-line-item:hover,
+body.light-theme .package-card:hover,
+body.light-theme .feature-card:hover,
+body.light-theme .preview-card:hover,
+body.light-theme .visual-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(255, 90, 95, 0.3);
+  background: #ffffff;
+}
+
+body.light-theme .hero-subtitle,
+body.light-theme .section-intro,
+body.light-theme .section-heading p,
+body.light-theme .why-box p,
+body.light-theme .feature-card p,
+body.light-theme .faq-answer p,
+body.light-theme .process-line-item p,
+body.light-theme .audit-box p,
+body.light-theme .package-cta-box p,
+body.light-theme .package-hero-desc,
+body.light-theme .preview-overlay p,
+body.light-theme .mockup-overlay p,
+body.light-theme .situation-box p,
+body.light-theme .why-us-card p,
+body.light-theme .visual-card p {
+  color: #475569;
+}
+
+body.light-theme .hero-list li {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+body.light-theme .info-strip {
+  background: #fff1f2;
+  border-color: #ffe4e6;
+}
+
+body.light-theme .info-strip p {
+  color: #881337;
+}
+
+body.light-theme .info-strip strong {
+  color: #e11d48;
+}
+
+body.light-theme .section-kicker {
+  background: #fff1f2;
+  color: #e11d48;
+  border-color: #ffe4e6;
+}
+
+body.light-theme .audit-list li {
+  color: #334155 !important;
+}
+
+body.light-theme .summary-price,
+body.light-theme .package-cta-price {
+  color: #0f172a;
+}
+
+body.light-theme .summary-price-box {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+body.light-theme .summary-price-label {
+  color: #64748b;
+}
+
+body.light-theme .styled-audit {
+  background: #ffffff !important;
+}
+
+body.light-theme .styled-audit .audit-text h2 {
+  background: none;
+  color: #0f172a;
+  -webkit-text-fill-color: initial;
+}
+
+body.light-theme .styled-audit .audit-text p {
+  color: #475569 !important;
+}
+
+/* ========== MOBIL OPTIMALIZÁLÁS ========== */
+
+@media (max-width: 960px) {
+  .styled-audit {
+    display: block !important;
+    padding: 32px 20px !important;
+  }
+
+  .styled-audit .audit-text {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .styled-audit .audit-text h2 {
+    font-size: 1.6rem !important;
+    text-align: center;
+  }
+
+  .styled-audit .audit-text p {
+    font-size: 1rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .styled-audit-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .styled-audit .audit-list li {
+    font-size: 1rem !important;
+  }
+
+  .styled-audit .audit-btn {
+    width: 100%;
+    padding: 16px 20px !important;
+    font-size: 1rem !important;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .logo-wrap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .theme-toggle {
+    order: 1;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    order: 3;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo {
+    height: 42px;
+  }
+
+  .logo-desktop {
+    display: none !important;
+  }
+
+  .logo-mobile {
+    display: block !important;
+    height: 42px;
+    width: auto;
+  }
+
+  .menu {
+    display: none !important;
+  }
+
+  .desktop-btn {
+    display: none !important;
+  }
+
+  /* ===== HERO: MOBIL ===== */
+  .hero {
+    padding: 50px 0 40px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hero-text {
+    text-align: center;
+    order: 1;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    max-width: 100%;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin-bottom: 20px;
+    color: var(--muted);
+  }
+
+  .hero-list {
+    display: none !important;
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: auto;
+    order: 2;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-image {
+    display: none !important;
+  }
+
+  .floating-card {
+    position: static !important;
+    width: 140px;
+    margin: 0 auto;
+    animation: none;
+  }
+
+  .floating-card img {
+    border-radius: 8px;
+  }
+
+  .card-top,
+  .card-middle,
+  .card-bottom {
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    animation: none !important;
+  }
+
+  /* ===== SZEKCIÓK ===== */
+  .services,
+  .packages,
+  .about,
+  .contact,
+  .why-online,
+  .process-section,
+  .situations-section,
+  .why-us-section,
+  .faq-section,
+  .audit-section,
+  .visual-section,
+  .package-content,
+  .package-benefits,
+  .package-fit,
+  .package-cta {
+    padding: 50px 0;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+  }
+
+  h2::after {
+    margin-top: 12px;
+  }
+
+  .section-intro,
+  .why-intro {
+    font-size: 1rem;
+  }
+
+  .section-heading p {
+    font-size: 0.95rem;
+  }
+
+  /* ===== PACKAGE GRID ===== */
+  .package-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .package-card {
+    padding: 24px 16px !important;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .package-card h3 {
+    font-size: 1.35rem !important;
+    margin: 0 0 4px !important;
+    line-height: 1.2;
+  }
+
+  .package-card h3 span {
+    font-size: 0.95rem !important;
+    display: block;
+    font-weight: 400;
+  }
+
+  .package-lead {
+    font-size: 0.95rem !important;
+    min-height: auto;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .package-features-title {
+    font-size: 0.85rem !important;
+    font-weight: 700;
+    margin: 12px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .package-card ul {
+    font-size: 0.9rem !important;
+    padding-left: 16px;
+    margin: 0 0 12px;
+    min-height: auto;
+    line-height: 1.7;
+  }
+
+  .package-card ul li {
+    margin-bottom: 4px;
+  }
+
+  .price {
+    font-size: 1.2rem !important;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card-link {
+    font-size: 0.9rem !important;
+    margin-top: auto;
+  }
+
+  /* ===== TÖBBI GRID ===== */
+  .why-grid,
+  .situations-grid,
+  .visual-grid,
+  .benefit-grid,
+  .process-line,
+  .why-us-grid,
+  .feature-grid,
+  .service-grid,
+  .faq-grid,
+  .about-grid,
+  .package-hero-grid,
+  .package-fit-box {
+    grid-template-columns: 1fr;
+  }
+
+  .why-box,
+  .situation-box,
+  .process-line-item,
+  .why-us-card,
+  .visual-card,
+  .benefit-box,
+  .feature-card,
+  .faq-item {
+    height: auto;
+    min-height: auto;
+    padding: 20px 16px;
+  }
+
+  .card-header-flex {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-header-flex h3 {
+    font-size: 1.1rem !important;
+  }
+
+  .icon-circle,
+  .process-line-number,
+  .why-us-icon,
+  .visual-icon,
+  .feature-icon,
+  .benefit-icon {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    flex: 0 0 48px !important;
+    font-size: 1rem !important;
+  }
+
+  .process-line-item::after {
+    display: none !important;
+  }
+
+  .package-hero {
+    padding: 50px 0 30px;
+  }
+
+  .package-hero-text h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 12px;
+  }
+
+  .package-hero-lead {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .package-hero-desc {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+
+  .package-summary-card {
+    padding: 20px 16px;
+  }
+
+  .package-summary-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+  }
+
+  .summary-price {
+    font-size: 1.5rem;
+  }
+
+  .faq-item summary {
+    padding: 16px 16px;
+    font-size: 1rem;
+  }
+
+  .faq-answer {
+    padding: 0 16px;
+  }
+
+  .faq-answer p {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+
+  .package-hero-actions {
+    flex-direction: column;
+  }
+
+  .package-hero-actions .btn {
+    width: 100%;
+  }
+
+  .large-text-card p {
+    font-size: 1rem;
+  }
+
+  .medium-text-card h3 {
+    font-size: 1.1rem !important;
+  }
+
+  .medium-text-card p {
+    font-size: 0.95rem !important;
+  }
+
+  .info-strip {
+    padding: 16px 0;
+  }
+
+  .info-strip p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .info-strip br {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .logo {
+    height: 36px;
+  }
+
+  .nav {
+    gap: 8px;
+  }
+
+  .menu-toggle {
+    font-size: 1.3rem;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .mobile-menu {
+    width: 85%;
+    max-width: 280px;
+  }
+
+  .mobile-menu a {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+
+  .hero {
+    padding: 40px 0 30px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .floating-card {
+    width: 130px !important;
+    margin: 0 auto !important;
+  }
+
+  .floating-card img {
+    border-radius: 6px;
+  }
+
+  .hero-visual {
+    gap: 12px !important;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  h2::after {
+    width: 60px;
+    height: 3px;
+  }
+
+  .services,
+  .packages,
+  .about,
+  .contact,
+  .why-online,
+  .process-section,
+  .situations-section,
+  .why-us-section,
+  .faq-section,
+  .audit-section,
+  .visual-section,
+  .package-content,
+  .package-benefits,
+  .package-fit,
+  .package-cta {
+    padding: 40px 0;
+  }
+
+  .section-kicker {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .package-grid {
+    gap: 18px !important;
+  }
+
+  .package-card {
+    padding: 22px 14px !important;
+  }
+
+  .package-card h3 {
+    font-size: 1.2rem !important;
+    margin: 0 0 2px !important;
+  }
+
+  .package-card h3 span {
+    font-size: 0.85rem !important;
+  }
+
+  .package-lead {
+    font-size: 0.85rem !important;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .package-features-title {
+    font-size: 0.8rem !important;
+    margin: 10px 0 6px;
+  }
+
+  .package-card ul {
+    font-size: 0.85rem !important;
+    padding-left: 14px;
+    margin: 0 0 10px;
+    line-height: 1.6;
+  }
+
+  .package-card ul li {
+    margin-bottom: 3px;
+  }
+
+  .price {
+    font-size: 1.1rem !important;
+    margin-top: 6px;
+  }
+
+  .card-link {
+    font-size: 0.85rem !important;
+  }
+
+  .why-box,
+  .situation-box,
+  .process-line-item,
+  .why-us-card,
+  .visual-card,
+  .benefit-box,
+  .feature-card,
+  .faq-item {
+    padding: 16px 12px;
+  }
+
+  .card-header-flex {
+    gap: 10px;
+  }
+
+  .icon-circle,
+  .process-line-number,
+  .benefit-icon {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    flex: 0 0 44px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .why-us-icon,
+  .visual-icon,
+  .feature-icon {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    flex: 0 0 52px !important;
+    font-size: 1.1rem !important;
+  }
+
+  .card-header-flex h3 {
+    font-size: 1rem !important;
+  }
+
+  .why-box p,
+  .situation-box p,
+  .process-line-item p,
+  .why-us-card p,
+  .visual-card p,
+  .feature-card p,
+  .benefit-box p,
+  .faq-answer p {
+    font-size: 0.9rem;
+  }
+
+  .styled-audit {
+    padding: 20px 16px !important;
+  }
+
+  .styled-audit .audit-text h2 {
+    font-size: 1.4rem !important;
+  }
+
+  .styled-audit .audit-text p {
+    font-size: 0.9rem !important;
+  }
+
+  .styled-audit .audit-list li {
+    font-size: 0.9rem !important;
+    gap: 8px;
+  }
+
+  .package-hero {
+    padding: 40px 0 20px;
+  }
+
+  .package-hero-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .package-hero-lead {
+    font-size: 1rem;
+  }
+
+  .package-hero-desc {
+    font-size: 0.9rem;
+  }
+
+  .package-summary-card {
+    padding: 16px 12px;
+  }
+
+  .package-summary-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .summary-price {
+    font-size: 1.3rem;
+  }
+
+  .summary-list li {
+    padding-left: 18px;
+    font-size: 0.9rem;
+  }
+
+  .faq-item summary {
+    padding: 14px 12px;
+    font-size: 0.95rem;
+  }
+
+  .faq-answer {
+    padding: 0 12px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .back-link {
+    font-size: 0.9rem;
+  }
+
+  .package-badge {
+    font-size: 0.85rem;
+  }
+
+  .process-card,
+  .situation-box,
+  .why-us-card,
+  .faq-item,
+  .package-summary-card,
+  .feature-card,
+  .benefit-box,
+  .package-fit-box,
+  .package-cta-box,
+  .why-box,
+  .process-line-item {
+    padding: 16px 12px;
+  }
+
+  .fit-list,
+  .fit-steps {
+    line-height: 1.6;
+  }
+}
+/* ===== ONLINE START – benefit dobozok azonos magassága, csak asztalin ===== */
+@media (min-width: 961px) {
+  .package-benefits .benefit-grid {
+    align-items: stretch;
+  }
+
+  .package-benefits .benefit-box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+/* ===== KEZDŐLAP AUDIT GOMB – ASZTALI NÉZETBEN LEJJEBB ===== */
+@media (min-width: 961px) {
+  .styled-audit-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .styled-audit .audit-action {
+    margin-top: 20px;
+  }
+}
+/* INFO STRIP SORTÖRÉS MOBILON IS LÁTSZÓDJON */
+.info-strip br.info-strip-break {
+  display: inline !important;
+}

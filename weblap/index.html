@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>NetreKész – Online jelenlét kisvállalkozásoknak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+  <div class="container nav">
+    <div class="logo-wrap">
+      <a href="index.html" class="logo-link">
+        <!-- ASZTALI LOGO -->
+        <img src="kepek/logo.png" alt="NetreKész logó" class="logo logo-desktop" />
+        
+        <!-- MOBIL LOGO -->
+        <img src="kepek/logo-mobile.png" alt="NetreKész logó" class="logo logo-mobile" />
+      </a>
+    </div>
+
+      <!-- ===== ASZTALI MENÜ ===== -->
+      <nav class="menu">
+        <a href="#kezdolap">Kezdőlap</a>
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#folyamat">Folyamat</a>
+        <a href="#gyakori-kerdesek">Gyakori kérdések</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+
+      <!-- ===== ASZTALI CTA GOMB ===== -->
+      <a href="#kapcsolat" class="btn btn-primary desktop-btn">Ingyenes ellenőrzés</a>
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+
+      <!-- ===== HAMBURGER IKON (MOBIL) ===== -->
+      <button id="menu-toggle" class="menu-toggle" aria-label="Menü">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MOBIL MENÜ (SLIDE-IN) ===== -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <a href="#kezdolap">Kezdőlap</a>
+    <a href="#szolgaltatasok">Szolgáltatások</a>
+    <a href="#folyamat">Folyamat</a>
+    <a href="#gyakori-kerdesek">Gyakori kérdések</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+    
+    <!-- ===== PIROS GOMB A MOBIL MENÜ VÉGÉN ===== -->
+    <a href="#kapcsolat" class="btn btn-primary mobile-cta-btn">Ingyenes ellenőrzés</a>
+  </nav>
+
+  <!-- ===== OVERLAY ===== -->
+  <div class="menu-overlay" id="menu-overlay"></div>
+
+  <main>
+    <section class="hero" id="kezdolap">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Segítünk elindítani a vállalkozásod online jelenlétét</h1>
+          <p class="hero-subtitle">Úgy, hogy neked ezzel ne kelljen foglalkoznod.</p>
+
+          <ul class="hero-list">
+            <li>Facebook oldal</li>
+            <li>Google Cégprofil</li>
+            <li>Weboldal</li>
+            <li>Tartalomgyártás</li>
+          </ul>
+
+          <a href="#kapcsolat" class="btn btn-primary">Kérem az ingyenes ellenőrzést</a>
+        </div>
+
+        <div class="hero-visual">
+          <img src="kepek/hero.jpg" alt="Hero kép" class="hero-image">
+
+          <div class="floating-card card-top">
+            <img src="kepek/weboldal.png" alt="Weboldal minta">
+          </div>
+
+          <div class="floating-card card-middle">
+            <img src="kepek/facebook.png" alt="Facebook oldal minta">
+          </div>
+
+          <div class="floating-card card-bottom">
+            <img src="kepek/google.png" alt="Google cégprofil minta">
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="info-strip">
+  <div class="container">
+    <p>
+      Sok vállalkozó tudja, hogy fontos az online jelenlét, de nincs tapasztalata vagy ideje foglalkozni vele.
+      <br class="info-strip-break">
+      <strong>Ebben segít a NetreKész – egyszerűen, érthetően, átláthatóan.</strong>
+    </p>
+  </div>
+</section>
+
+    <section class="situations-section">
+      <div class="container">
+        <h2>Ismerős helyzet? Ezekben tudunk segíteni</h2>
+
+        <div class="situations-grid">
+          <div class="situation-box medium-text-card">
+            <h3>Most indult a vállalkozásod</h3>
+            <p>Még nincs kialakított online jelenléted, de szeretnél jól elindulni.</p>
+          </div>
+
+          <div class="situation-box medium-text-card">
+            <h3>Nincs Google megjelenésed</h3>
+            <p>A vállalkozásod nem található meg rendesen a Google keresőben vagy térképen.</p>
+          </div>
+
+          <div class="situation-box medium-text-card">
+            <h3>Nincs időd posztolni</h3>
+            <p>Tudod, hogy fontos lenne jelen lenni, de nincs időd foglalkozni vele.</p>
+          </div>
+
+          <div class="situation-box medium-text-card">
+            <h3>Régi vagy nincs weboldalad</h3>
+            <p>A meglévő oldalad elavult, vagy még egyáltalán nincs bemutatkozó weboldalad.</p>
+          </div>
+
+          <div class="situation-box medium-text-card">
+            <h3>Szeretnél több érdeklődőt</h3>
+            <p>Jó lenne, ha többen találnának rád online, és könnyebben fel tudnák venni veled a kapcsolatot.</p>
+          </div>
+
+          <div class="situation-box medium-text-card">
+            <h3>Nem akarsz marketinggel bajlódni</h3>
+            <p>Inkább rábíznád valakire, aki érthetően és egyszerűen segít az online jelenlétben.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-online">
+      <div class="container">
+        <h2>Miért fontos az online jelenlét ma egy vállalkozásnak?</h2>
+        <p class="why-intro">
+          A legtöbb ügyfél ma már az interneten keres rá szolgáltatókra.
+          Ha a vállalkozásod nem található meg a Google-ben vagy a Facebookon,
+          könnyen előfordulhat, hogy a konkurenciát választják helyetted.
+        </p>
+
+        <div class="why-grid">
+          <div class="why-box">
+            <div class="card-header-flex">
+              <div class="icon-circle">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <h3>Könnyebben megtalálnak</h3>
+            </div>
+            <p>A legtöbb érdeklődő ma már Google-ben vagy Facebookon keres szolgáltatót.</p>
+          </div>
+
+          <div class="why-box">
+            <div class="card-header-flex">
+              <div class="icon-circle">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+              <h3>Bizalmat épít</h3>
+            </div>
+            <p>Egy rendezett online jelenlét növeli a vállalkozásod hitelességét.</p>
+          </div>
+
+          <div class="why-box">
+            <div class="card-header-flex">
+              <div class="icon-circle">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h3>Több érdeklődő</h3>
+            </div>
+            <p>Az online jelenlét segít abban, hogy új ügyfelek találjanak rád.</p>
+          </div>
+
+          <div class="why-box">
+            <div class="card-header-flex">
+              <div class="icon-circle">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3>Versenyelőny</h3>
+            </div>
+            <p>A legtöbb vállalkozás már jelen van az interneten — érdemes lépést tartani.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Átlátható online indulás</span>
+          <h2>Mit építünk fel neked?</h2>
+          <p>Nem csak elmondjuk, mit lenne érdemes csinálni, hanem kézzelfogható online megjelenést készítünk a vállalkozásodnak.</p>
+        </div>
+
+        <div class="visual-grid">
+          <div class="visual-card large-text-card">
+            <div class="card-header-flex">
+              <div class="visual-icon"><i class="fa-brands fa-facebook-f"></i></div>
+              <h3>Közösségi jelenlét</h3>
+            </div>
+            <p>Facebook- és Instagram-felületek kialakítása, egységes megjelenéssel és könnyen kezelhető alapokkal.</p>
+          </div>
+
+          <div class="visual-card large-text-card">
+            <div class="card-header-flex">
+              <div class="visual-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              <h3>Google megjelenés</h3>
+            </div>
+            <p>Cégprofil, kereső- és térképes jelenlét, hogy könnyebben megtaláljanak azok, akik szolgáltatót keresnek.</p>
+          </div>
+
+          <div class="visual-card large-text-card">
+            <div class="card-header-flex">
+              <div class="visual-icon"><i class="fa-solid fa-laptop-code"></i></div>
+              <h3>Weboldal és vizuális anyagok</h3>
+            </div>
+            <p>Bemutatkozó weboldal, grafikák, borítóképek és egy egységesebb online arculat az induláshoz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="packages" id="szolgaltatasok">
+      <div class="container">
+        <h2>Szolgáltatásaink</h2>
+
+        <div class="package-grid">
+          <a href="online-start.html" target="_blank" class="package-card">
+            <h3>START <span>csomag</span></h3>
+            <p class="package-lead">Azoknak a vállalkozásoknak, akik szeretnének megjelenni az interneten, de még nincs kialakított online jelenlétük.</p>
+            <div class="package-features-title">Tartalma:</div>
+            <ul>
+              <li>Közösségi oldalak</li>
+              <li>Profi weboldal</li>
+              <li>Google Cégprofil</li>
+              <li>Teljes online arculat</li>
+              <li>Információs grafika</li>
+              <li>Névjegykártya tervezés</li>
+              <li>Google értékelési tábla</li>
+            </ul>
+            <div class="price">89 000 Ft egyszeri</div>
+            <div class="card-link">Részletek megtekintése</div>
+          </a>
+
+          <a href="basic.html" target="_blank" class="package-card">
+            <h3>BASIC <span>havi csomag</span></h3>
+            <p class="package-lead">Azoknak, akiknek már van jelenlétük, de segítség kell a tartalomhoz.</p>
+            <ul>
+              <li>Heti 2 poszt</li>
+              <li>Havi 1 rövid videó</li>
+              <li>Posztszövegírás</li>
+              <li>Előre átadott posztcsomag</li>
+              <li>Folyamatos támogatás</li>
+            </ul>
+            <div class="price">35 000 Ft / hó</div>
+            <div class="card-link">Részletek megtekintése</div>
+          </a>
+
+          <a href="pro.html" target="_blank" class="package-card">
+            <h3>PRO <span>havi csomag</span></h3>
+            <p class="package-lead">Azoknak, akik szeretnék teljesen ránk bízni az online jelenlétüket.</p>
+            <ul>
+              <li>Heti 3 poszt</li>
+              <li>Havi 2 rövid videó</li>
+              <li>Időzítés és moderálás</li>
+              <li>Kommentek és üzenetek kezelése</li>
+              <li>Elérésnövelési javaslatok</li>
+            </ul>
+            <div class="price">59 000 Ft / hó</div>
+            <div class="card-link">Részletek megtekintése</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" id="folyamat">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Egyszerű folyamat</span>
+          <h2>Így dolgozunk együtt</h2>
+          <p>Nem bonyolítjuk túl: lépésről lépésre, átláthatóan haladunk végig az indulástól a kész online jelenlétig.</p>
+        </div>
+
+        <div class="process-line">
+          <div class="process-line-item">
+            <div class="card-header-flex">
+              <div class="process-line-number">1</div>
+              <h3>Áttekintés</h3>
+            </div>
+            <p>Megnézzük, mi van már kész, és hol vannak a legnagyobb hiányosságok.</p>
+          </div>
+
+          <div class="process-line-item">
+            <div class="card-header-flex">
+              <div class="process-line-number">2</div>
+              <h3>Javaslat</h3>
+            </div>
+            <p>Egyszerűen elmondjuk, mit érdemes létrehozni, javítani vagy rendbe tenni.</p>
+          </div>
+
+          <div class="process-line-item">
+            <div class="card-header-flex">
+              <div class="process-line-number">3</div>
+              <h3>Elkészítés</h3>
+            </div>
+            <p>Felületek, grafikák, tartalmak és online alapok kerülnek a helyükre.</p>
+          </div>
+
+          <div class="process-line-item">
+            <div class="card-header-flex">
+              <div class="process-line-number">4</div>
+              <h3>Átadás</h3>
+            </div>
+            <p>Megkapod a kész rendszert, és szükség esetén később is tudunk segíteni.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-us-section">
+      <div class="container">
+        <h2>Miért válaszd a NetreKészt?</h2>
+        <p class="section-intro">Nem bonyolítjuk túl. Olyan megoldásokat adunk, amelyek kisvállalkozóként valóban hasznosak és átláthatók.</p>
+
+        <div class="why-us-grid">
+          <div class="why-us-card large-text-card">
+            <div class="card-header-flex">
+              <div class="why-us-icon">✓</div>
+              <h3>Érthetően kommunikálunk</h3>
+            </div>
+            <p>Nem marketinges szakkifejezésekkel beszélünk, hanem egyszerűen és világosan.</p>
+          </div>
+
+          <div class="why-us-card large-text-card">
+            <div class="card-header-flex">
+              <div class="why-us-icon">✓</div>
+              <h3>Levesszük a terhet a válladról</h3>
+            </div>
+            <p>Segítünk úgy jelen lenni online, hogy neked ezzel minél kevesebbet kelljen foglalkoznod.</p>
+          </div>
+
+          <div class="why-us-card large-text-card">
+            <div class="card-header-flex">
+              <div class="why-us-icon">✓</div>
+              <h3>Kisvállalkozásokra szabva</h3>
+            </div>
+            <p>Nem nagyvállalati megoldásokban gondolkodunk, hanem a KKV-k valós igényeire építünk.</p>
+          </div>
+
+          <div class="why-us-card large-text-card">
+            <div class="card-header-flex">
+              <div class="why-us-icon">✓</div>
+              <h3>Kedvező, reális árak</h3>
+            </div>
+            <p>Nincsenek rejtett ügynökségi költségek. Kifejezetten a kisvállalkozói pénztárcára szabott, fix díjakon dolgozunk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="gyakori-kerdesek">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Gyakori kérdések</h2>
+          <p>Összeszedtük a leggyakoribb kérdéseket, hogy gyorsan átlásd, hogyan működik a NetreKész.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <details class="faq-item">
+            <summary>Mennyi idő alatt készül el egy induló csomag?</summary>
+            <div class="faq-answer">
+              <p>Általában néhány munkanapon belül el tudjuk készíteni az alap online jelenlétet, a pontos időtartam a szükséges anyagoktól is függ.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Nekem kell majd posztolni?</summary>
+            <div class="faq-answer">
+              <p>Ez csomagtól függ. A BASIC csomagnál előre elkészített anyagokat is át tudunk adni, a PRO csomagnál pedig a kezelésben is segítünk.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>A meglévő oldalaimat is rendbe tudjátok tenni?</summary>
+            <div class="faq-answer">
+              <p>Igen. Nem csak új indulásban segítünk, hanem meglévő Facebook oldalak, Google Cégprofilok és weboldalak frissítésében is.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Akkor is tudtok segíteni, ha nem értek ehhez?</summary>
+            <div class="faq-answer">
+              <p>Igen, pontosan ez a célunk. Egyszerűen, érthetően vezetünk végig a folyamaton, és amit lehet, megcsinálunk helyetted.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Rejtett költségekkel kell számolnom?</summary>
+            <div class="faq-answer">
+              <p>Egyáltalán nem. Minden csomagunk transzparens és fix díjas, amit már az indulás előtt tisztázunk. Nincsenek meglepetés számlák; ha a jövőben extra szolgáltatást szeretnél, azt is előre egyeztetjük veled.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Miért ilyen kedvezőek az áraitok?</summary>
+            <div class="faq-answer">
+              <p>Mert a folyamatainkat kifejezetten a kis- és mikrovállalkozások igényeire optimalizáltuk. Nem tartunk fenn drága irodát, és nincsenek felesleges "ügynökségi" körök. Bevált, hatékony rendszerekkel dolgozunk, ami lehetővé teszi, hogy a magas minőséget megfizethető áron nyújtsuk.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Mi történik az átadás után? Ki fogja kezelni az oldalakat?</summary>
+            <div class="faq-answer">
+              <p>Az átadás pillanatától te vagy a felületek 100%-os tulajdonosa. Adunk egy alapvető útmutatást a használatukhoz, így önállóan is boldogulsz majd. Ha viszont később sincs rá időd, havidíjas (BASIC vagy PRO) csomagjainkkal folyamatosan tudjuk kezelni a tartalmaidat.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="audit-section" id="kapcsolat">
+  <div class="container">
+    <div class="audit-box styled-audit">
+      <div class="audit-text">
+        <h2>Ingyenes online jelenlét ellenőrzés</h2>
+        <p>
+          Megnézzük, hogyan jelenik meg a vállalkozásod a Google-ben és a közösségi felületeken,
+          majd javaslatot adunk, mit érdemes javítani. Jelentkezz bátran!
+        </p>
+      </div>
+
+      <div class="styled-audit-container">
+        <ul class="audit-list">
+          <li><i class="fa-regular fa-clock"></i> kb. 15 perc</li>
+          <li><i class="fa-solid fa-gift"></i> 100% díjmentes</li>
+          <li><i class="fa-solid fa-handshake"></i> kötelezettség nélkül</li>
+        </ul>
+
+        <div class="audit-action">
+          <a href="https://forms.gle/IDE_A_SAJAT_URLAPOD_LINKJE" target="_blank" class="btn btn-primary audit-btn">
+            Kérem az ellenőrzést
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <script>
+    // ===== MOBIL MENÜ SLIDE-IN =====
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      menuOverlay.classList.toggle('active');
+    });
+
+    // Menü bezárása ha rákattintunk az overlay-re
+    menuOverlay.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+      menuOverlay.classList.remove('active');
+    });
+
+    // Menü bezárása ha rákattintunk egy linkre
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        menuOverlay.classList.remove('active');
+      });
+    });
+
+    // ===== REVEAL ANIMÁCIÓK ÉS EGYÉB FUNKCIÓK =====
+    const revealTargets = document.querySelectorAll(
+      '.hero, .info-strip, .visual-section, .why-online, .situations-section, .packages, .process-section, .why-us-section, .faq-section, .audit-section, .package-card, .why-box, .situation-box, .why-us-card, .faq-item, .visual-card, .process-line-item'
+    );
+
+    revealTargets.forEach(el => el.classList.add('reveal'));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealTargets.forEach(el => observer.observe(el));
+
+    // ===== TÉMA VÁLTÁS =====
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const bodyElement = document.body;
+    const themeIcon = themeToggleBtn.querySelector('i');
+
+    const savedTheme = localStorage.getItem('site-theme');
+    if (savedTheme === 'light') {
+      bodyElement.classList.add('light-theme');
+      themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      bodyElement.classList.toggle('light-theme');
+
+      if (bodyElement.classList.contains('light-theme')) {
+        localStorage.setItem('site-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      } else {
+        localStorage.setItem('site-theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      }
+    });
+  </script>
+</body>
+</html>
